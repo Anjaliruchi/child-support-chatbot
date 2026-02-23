@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Assistant - Trauma Informed</title>
+    <!-- We use Tailwind CSS for the modern look -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for the icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .chat-container {
+            height: calc(100vh - 160px);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up { animation: slideUp 0.4s ease-out; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-white to-rose-50 min-h-screen">
+
+    <!-- Screen 1: Personal Details -->
+    <div id="step-1" class="flex flex-col items-center justify-center min-h-screen p-4">
+        <div class="glass-morphism w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl animate-slide-up">
+            <div class="text-center mb-8">
+                <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-shield text-indigo-600 text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-slate-800">Welcome</h1>
+                <p class="text-slate-500 text-sm mt-2">Let's get to know you so I can help better.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase ml-1 mb-1">Your Name</label>
+                    <input type="text" id="userName" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-indigo-500 outline-none transition" placeholder="Enter name">
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <label class="block text-xs font-semibold text-slate-500 uppercase ml-1 mb-1">Age</label>
+                        <input type="number" id="userAge" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Years">
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-xs font-semibold text-slate-500 uppercase ml-1 mb-1">Sex</label>
+                        <select id="userSex" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="nextStep(2)" class="w-full bg-indigo-600 text-white font-bold p-4 rounded-2xl shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition transform active:scale-95 mt-4">
+                    Continue <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Informed Consent -->
+    <div id="step-2" class="hidden flex flex-col items-center justify-center min-h-screen p-4">
+        <div class="glass-morphism w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl animate-slide-up">
+            <div class="text-center mb-6">
+                <i class="fas fa-lock text-emerald-500 text-4xl mb-4"></i>
+                <h1 class="text-2xl font-bold text-slate-800">Your Privacy</h1>
+            </div>
+            <div class="bg-emerald-50 p-5 rounded-2xl text-emerald-900 text-sm leading-relaxed mb-6 border border-emerald-100">
+                <p><strong>Safe Space Guarantee:</strong> Everything you share with this chatbot remains confidential. We are here to talk about child safety and mental wellbeing in a protected environment.</p>
+            </div>
+            <p class="text-slate-600 text-sm mb-8 px-2 text-center">Do you give your consent to share your feelings and talk about these topics with me?</p>
+            <div class="flex flex-col gap-3">
+                <button onclick="nextStep(3)" class="w-full bg-emerald-600 text-white font-bold p-4 rounded-2xl hover:bg-emerald-700 transition shadow-lg shadow-emerald-100">
+                    I Consent & Agree
+                </button>
+                <button onclick="nextStep(1)" class="w-full text-slate-400 font-medium text-sm p-2 hover:text-slate-600">
+                    Go Back
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: Medical/Symptoms -->
+    <div id="step-3" class="hidden flex flex-col items-center justify-center min-h-screen p-4">
+        <div class="glass-morphism w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl animate-slide-up">
+            <h1 class="text-xl font-bold text-slate-800 mb-2">How are you feeling?</h1>
+            <p class="text-slate-500 text-sm mb-6">Select any issues you are facing today:</p>
+            
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <button onclick="toggleTag(this)" class="tag-btn p-3 border border-slate-200 rounded-xl text-sm font-medium hover:border-rose-300 transition">PTSD</button>
+                <button onclick="toggleTag(this)" class="tag-btn p-3 border border-slate-200 rounded-xl text-sm font-medium hover:border-rose-300 transition">Anxiety</button>
+                <button onclick="toggleTag(this)" class="tag-btn p-3 border border-slate-200 rounded-xl text-sm font-medium hover:border-rose-300 transition">Depression</button>
+                <button onclick="toggleTag(this)" class="tag-btn p-3 border border-slate-200 rounded-xl text-sm font-medium hover:border-rose-300 transition">Stress</button>
+            </div>
+            
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Other concerns</label>
+            <textarea id="otherSymptoms" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl h-24 mb-6 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Is there anything else?"></textarea>
+            
+            <button onclick="nextStep(4)" class="w-full bg-indigo-600 text-white font-bold p-4 rounded-2xl shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition">
+                Start My Session
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen 4: Chat Interface -->
+    <div id="step-4" class="hidden h-screen flex flex-col">
+        <!-- Chat Header -->
+        <div class="bg-white/80 backdrop-blur-md p-4 flex items-center justify-between border-b sticky top-0 z-10">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-xl">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-slate-800 leading-none">Support Bot</h2>
+                    <span class="text-[10px] text-emerald-600 font-bold uppercase tracking-wider">Encrypted Session</span>
+                </div>
+            </div>
+            <div class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full" id="displayUser"></div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4">
+            <div class="flex justify-start">
+                <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] border border-slate-100 text-sm text-slate-700 leading-relaxed">
+                    Hello. I'm here to listen. We can talk about how you're feeling, or I can explain how abuse affects our mental health. It's safe to talk here.
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-4 bg-white border-t">
+            <div class="flex gap-2 max-w-4xl mx-auto">
+                <input type="text" id="userInput" class="flex-1 p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Ask me anything...">
+                <button onclick="handleSend()" class="bg-indigo-600 text-white p-4 rounded-2xl hover:bg-indigo-700 transition shadow-lg shadow-indigo-100">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <p class="text-[10px] text-slate-400 text-center mt-2 italic"><i class="fas fa-info-circle mr-1"></i> Not a medical replacement. If in danger, call local emergency services.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const apiKey = "AIzaSyAF0A0g13QHWEg3K-6kYfoA8_ZcgK6JxsQ"; // <--- Put your Google AI Studio API Key here
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent";
+
+        let profile = { name: '', age: '', sex: '', issues: [] };
+
+        function nextStep(n) {
+            if (n === 2) {
+                profile.name = document.getElementById('userName').value;
+                profile.age = document.getElementById('userAge').value;
+                profile.sex = document.getElementById('userSex').value;
+                if(!profile.name || !profile.age) return alert("Please provide your name and age.");
+            }
+            if (n === 4) {
+                document.getElementById('displayUser').innerText = profile.name;
+                profile.other = document.getElementById('otherSymptoms').value;
+            }
+            
+            document.querySelectorAll('div[id^="step-"]').forEach(d => d.classList.add('hidden'));
+            document.getElementById('step-' + n).classList.remove('hidden');
+        }
+
+        function toggleTag(btn) {
+            btn.classList.toggle('bg-rose-500');
+            btn.classList.toggle('text-white');
+            btn.classList.toggle('border-rose-500');
+            const val = btn.innerText;
+            if (profile.issues.includes(val)) {
+                profile.issues = profile.issues.filter(i => i !== val);
+            } else {
+                profile.issues.push(val);
+            }
+        }
+
+        function addMessage(role, text) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} animate-slide-up`;
+            
+            const msgClass = role === 'user' 
+                ? 'bg-indigo-600 text-white rounded-tr-none' 
+                : 'bg-white text-slate-700 border border-slate-100 rounded-tl-none shadow-sm';
+            
+            div.innerHTML = `<div class="p-4 rounded-2xl max-w-[85%] text-sm leading-relaxed ${msgClass}">${text}</div>`;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        async function handleSend() {
+            const input = document.getElementById('userInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            addMessage('user', msg);
+            input.value = '';
+
+            const systemPrompt = `
+                Role: Compassionate Child Safety Expert. 
+                User: ${profile.name}, Age: ${profile.age}, Issues: ${profile.issues.join(', ')}.
+                Task: Explain how abuse affects mental health (PTSD, stress). 
+                Rules: 1. Be extremely gentle. 2. Say "It's not your fault". 
+                3. Provide helpline info if they are in current danger.
+            `;
+
+            try {
+                const response = await fetch(`${API_URL}?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: msg }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+                
+                const data = await response.json();
+                const reply = data.candidates[0].content.parts[0].text;
+                addMessage('ai', reply);
+            } catch (err) {
+                addMessage('ai', "I'm having a little trouble thinking. Please check your connection and try again.");
+            }
+        }
+    </script>
+</body>
+</html>
